@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الدراسة الشامل لأنظمة قواعد البيانات</title>
+    
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)'], ['$$', '$$'], ['\\[', '\\]']], 
+                displayMath: []
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    
+    <style>
+        /* ==================== CSS Reset & Base Styles ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary-color: #7c3aed;
+            --accent-color: #059669;
+            --warning-color: #dc2626;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 100%);
+            padding: 0;
+            margin: 0;
+        }
+        
+        /* ==================== Container & Layout ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 80px;
+        }
+        
+        /* ==================== Hero Section ==================== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 80px 40px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        
+        .hero h1 {
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero h2 {
+            font-size: 1.5em;
+            font-weight: 400;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-meta {
+            font-size: 1.1em;
+            line-height: 1.9;
+            opacity: 0.92;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-meta strong {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+        
+        /* ==================== Section Headers ==================== */
+        .section-title {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 35px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* ==================== Content Cards ==================== */
+        .content-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-md);
+            border-right: 5px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .content-card.highlight {
+            background: linear-gradient(135deg, #eff6ff 0%, #fdf4ff 100%);
+            border-right-color: var(--secondary-color);
+        }
+        
+        .content-card.warning {
+            background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%);
+            border-right-color: var(--warning-color);
+        }
+        
+        .content-card.success {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+            border-right-color: var(--accent-color);
+        }
+        
+        /* ==================== Typography ==================== */
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            font-size: 1.05em;
+        }
+        
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        em {
+            color: var(--primary-color);
+            font-style: normal;
+            font-weight: 600;
+        }
+        
+        ul, ol {
+            margin-right: 25px;
+            margin-left: 0;
+            margin-bottom: 18px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        code {
+            background: #f1f5f9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.92em;
+            color: var(--primary-dark);
+            direction: ltr;
+            display: inline-block;
+        }
+        
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+            margin: 20px 0;
+            line-height: 1.6;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        /* ==================== Images ==================== */
+        .image-container {
+            margin: 35px 0;
+            text-align: center;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-container img:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-caption {
+            margin-top: 12px;
+            font-size: 0.95em;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 35px 0;
+        }
+        
+        .image-grid-item img {
+            width: 100%;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-grid-item img:hover {
+            transform: scale(1.03);
+        }
+        
+        /* ==================== Tables ==================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            box-shadow: var(--shadow-sm);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 14px 18px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 0.98em;
+        }
+        
+        td {
+            padding: 13px 18px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            text-align: right;
+        }
+        
+        tr:hover {
+            background: #f8fafc;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* ==================== Special Components ==================== */
+        .memory-aid {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-right: 5px solid #f59e0b;
+            padding: 22px 28px;
+            border-radius: var(--radius-sm);
+            margin: 25px 0;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .memory-aid strong {
+            color: #92400e;
+            font-size: 1.08em;
+        }
+        
+        .exam-tip {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-right: 5px solid var(--primary-color);
+            padding: 22px 28px;
+            border-radius: var(--radius-sm);
+            margin: 25px 0;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .exam-tip strong {
+            color: var(--primary-dark);
+        }
+        
+        .key-point {
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            border-right: 5px solid var(--secondary-color);
+            padding: 18px 24px;
+            margin: 18px 0;
+            border-radius: var(--radius-sm);
+        }
+        
+        .checkmark-list {
+            list-style: none;
+            margin-right: 0 !important;
+        }
+        
+        .checkmark-list li::before {
+            content: "✅ ";
+            margin-left: 8px;
+        }
+        
+        .cross-list {
+            list-style: none;
+            margin-right: 0 !important;
+        }
+        
+        .cross-list li::before {
+            content: "❌ ";
+            margin-left: 8px;
+        }
+        
+        /* ==================== Quick Revision Section ==================== */
+        .revision-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 45px;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .revision-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 30px;
+            border-radius: var(--radius-md);
+            margin-bottom: 30px;
+            font-size: 1.7em;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .definition-box {
+            background: #f0fdf4;
+            border: 2px solid var(--accent-color);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .definition-box strong:first-child {
+            color: var(--accent-color);
+            font-size: 1.1em;
+        }
+        
+        .mistake-box {
+            background: #fef2f2;
+            border-right: 4px solid var(--warning-color);
+            padding: 18px 22px;
+            margin: 15px 0;
+            border-radius: var(--radius-sm);
+        }
+        
+        /* ==================== Practice Questions Section ==================== */
+        .question-block {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: var(--shadow-md);
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .question-type {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.88em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.08em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .options-list {
+            list-style: none;
+            margin-right: 0 !important;
+        }
+        
+        .options-list li {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            border-right: 3px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .options-list li:hover {
+            background: #eff6ff;
+            border-right-color: var(--primary-color);
+        }
+        
+        /* ==================== Answer Key Section ==================== */
+        .answer-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin: 30px 0;
+            border: 2px solid var(--accent-color);
+        }
+        
+        .answer-table {
+            background: white;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        
+        .correct-answer {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        
+        /* ==================== Navigation (Sticky) ==================== */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: color 0.2s ease;
+            padding: 5px 10px;
+            border-radius: var(--radius-sm);
+        }
+        
+        .nav-links a:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* ==================== Footer ==================== */
+        footer {
+            background: var(--text-primary);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-radius: var(--radius-lg);
+        }
+        
+        footer p {
+            color: #cbd5e1;
+            margin: 8px 0;
+        }
+        
+        /* ==================== Responsive Design ==================== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero h2 {
+                font-size: 1.2em;
+            }
+            
+            .section-title {
+                font-size: 1.6em;
+            }
+            
+            .content-card {
+                padding: 25px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        /* ==================== Utility Classes ==================== */
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+        .emoji { font-size: 1.3em; }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="nav-bar">
+    <div class="nav-content">
+        <div class="nav-title">📚 دليل دراسة Database</div>
+        <div class="nav-links">
+            <a href="#definitions">التعريفات</a>
+            <a href="#users">المستخدمون</a>
+            <a href="#history">التاريخ</a>
+            <a href="#functionality">DBMS</a>
+            <a href="#why-dbms">لماذا DBMS؟</a>
+            <a href="#characteristics">الخصائص</a>
+            <a href="#revision">مراجعة سريعة</a>
+            <a href="#practice">أسئلة تدريب</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <h1>🗄️ أساسيات أنظمة قواعد البيانات</h1>
+        <h2>دليل الدراسة الشامل وإعداد الامتحان</h2>
+        <div class="hero-meta">
+            <p><strong>الدورة:</strong> Database Systems I (DB1)</p>
+            <p><strong>المدرس:</strong> د. أميرة محيي الدين</p>
+            <p><strong>الكلية:</strong> الحاسبات وتكنولوجيا المعلومات</p>
+        </div>
+    </header>
+
+    <!-- SECTION 1: BASIC DEFINITIONS -->
+    <section id="definitions">
+        <h2 class="section-title"><span class="emoji">📚</span> 1. التعريفات الأساسية - المفاهيم الجوهرية</h2>
+        
+        <div class="content-card highlight">
+            <h3 class="section-subtitle"><span class="emoji">🎯</span> المصطلحات الأساسية</h3>
+            
+            <div class="definition-box">
+                <strong>📊 Database (قاعدة البيانات):</strong><br>
+                مجموعة من <strong>البيانات المرتبطة</strong> تمثل حقائق معروفة يمكن تسجيلها ولها معنى ضمني. هي متماسكة منطقيًا ومعنى متأصل، مبنية لغرض محدد.
+            </div>
+            
+            <div class="definition-box">
+                <strong>📝 Data (البيانات):</strong><br>
+                حقائق معروفة يمكن تسجيلها ولها <strong>معنى ضمني</strong>.
+            </div>
+            
+            <div class="definition-box">
+                <strong>🌍 Mini-world / Universe of Discourse (UoD) - العالم المصغر:</strong><br>
+                جزء من العالم الحقيقي يتم تخزين بياناته في قاعدة البيانات.<br>
+                <em>مثال:</em> درجات الطلاب وشهاداتهم في جامعة.
+            </div>
+            
+            <div class="definition-box">
+                <strong>⚙️ Database Management System (DBMS) - نظام إدارة قواعد البيانات:</strong><br>
+                <strong>حزمة/نظام برمجي</strong> لتسهيل:
+                <ul style="margin-top: 10px;">
+                    <li><strong>Defining (تعريف)</strong> هيكل قاعدة البيانات</li>
+                    <li><strong>Constructing (بناء)</strong> قاعدة البيانات</li>
+                    <li><strong>Maintenance (صيانة)</strong> قواعد البيانات المحوسبة</li>
+                </ul>
+            </div>
+            
+            <div class="definition-box">
+                <strong>💾 Database System (نظام قاعدة البيانات):</strong><br>
+                <strong>برنامج DBMS مع البيانات نفسها</strong>. أحيانًا يتم تضمين التطبيقات أيضًا.
+            </div>
+        </div>
+        
+        <div class="memory-aid">
+            <strong>💡 وسيلة مساعدة للحفظ: إطار "DDM"</strong><br>
+            • <strong>D</strong>atabase = مجموعة من البيانات المرتبطة<br>
+            • <strong>D</strong>BMS = برنامج لإدارتها<br>
+            • <strong>D</strong>atabase System = DBMS + البيانات (+ التطبيقات)
+        </div>
+    </section>
+
+    <!-- SECTION 2: DATABASE USERS -->
+    <section id="users">
+        <h2 class="section-title"><span class="emoji">👥</span> 2. مستخدمو قاعدة البيانات - الجهات الفاعلة</h2>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🛡️</span> 1. Database Administrators (DBA) - مديرو قواعد البيانات</h3>
+            <p><strong>"الحارس" لقاعدة البيانات</strong></p>
+            <p><strong>المسؤوليات:</strong></p>
+            <ul>
+                <li>تفويض الوصول إلى قاعدة البيانات</li>
+                <li>تنسيق ومراقبة استخدامها</li>
+                <li>Cquisition of software and hardware resources (الحصول على موارد البرمجيات والعتاد)</li>
+                <li>التحكم في استخدامها ومراقبة كفاءة العمليات</li>
+            </ul>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🎨</span> 2. Database Designers - مصممو قواعد البيانات</h3>
+            <p><strong>"المهندس المعماري" لقاعدة البيانات</strong></p>
+            <p><strong>المسؤوليات:</strong></p>
+            <ul>
+                <li>تحديد <strong>المحتوى</strong>، <strong>الهيكل</strong>، <strong>القيود</strong>، و<strong>الوظائف/المعاملات</strong></li>
+                <li>يجب التواصل مع المستخدمين النهائيين وفهم احتياجاتهم</li>
+            </ul>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">👤</span> 3. End-Users - المستخدمون النهائيون</h3>
+            <p><strong>الأشخاص الذين تتطلب وظائفهم الوصول إلى قاعدة البيانات</strong></p>
+            <p><strong>أنواع المستخدمين النهائيين:</strong></p>
+            <ul>
+                <li><strong>Casual end users (مستخدمون عرضيون):</strong> وصول عرضي، يستخدمون لغة الاستعلام</li>
+                <li><strong>Naive or parametric end users (مستخدمون بسطاء أو بارامتريون):</strong> يستخدمون تطبيقات محددة مسبقًا</li>
+                <li><strong>Sophisticated end users (مستخدمون متقدمون):</strong> يستخدمون أدوات متقدمة (تحليل إحصائي، إلخ)</li>
+                <li><strong>Standalone users (مستخدمون مستقلون):</strong> يحافظون على قواعد بيانات شخصية</li>
+            </ul>
+            <p><strong>ما يفعلونه:</strong> استخدام البيانات للاستعلامات والتقارير وبعض التحديثات.</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🔍</span> 4. System Analysts - محللو النظم</h3>
+            <ul>
+                <li>فهم متطلبات المستخدمين</li>
+                <li>جسر التواصل بين المستخدمين والمبرمجين</li>
+            </ul>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">💻</span> 5. Application Programmers - مبرمجو التطبيقات</h3>
+            <ul>
+                <li>تنفيذ المواصفات التي طورها المحللون</li>
+                <li>اختبار وتصحيح البرامج قبل النشر</li>
+            </ul>
+        </div>
+        
+        <div class="exam-tip">
+            <strong>🎯 نصيحة الامتحان: أدوار المستخدمين</strong><br>
+            <strong>الأكثر احتمالاً للظهور في الامتحانات:</strong><br>
+            • الفرق بين مسؤوليات DBA والمصمم<br>
+            • أنواع المستخدمين النهائيين (خاصة العرضي مقابل البسيط)<br>
+            • ما يفعله كل دور في دورة حياة قاعدة البيانات
+        </div>
+    </section>
+
+    <!-- SECTION 3: HISTORICAL DEVELOPMENT -->
+    <section id="history">
+        <h2 class="section-title"><span class="emoji">📜</span> 3. التطور التاريخي لتكنولوجيا قواعد البيانات</h2>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🌳</span> المرحلة 1: النموذج الهرمي (Hierarchical Model) (1960s-1970s)</h3>
+            <ul>
+                <li><strong>تقديمه:</strong> منتصف الستينيات | <strong>هيمنته:</strong> السبعينيات</li>
+                <li><strong>الميزة الرئيسية:</strong> هيكل شجري (علاقات أب-ابن)</li>
+                <li><strong>مثال النظام:</strong> IBM's IMS system</li>
+                <li><td><strong>الحالة الحالية:</strong> نادر الاستخدام بسبب عدم الكفاءة التشغيلية</td></li>
+            </ul>
+            
+            <div class="image-container">
+                <img src="https://qc4n.bigmodel.cn/177656x9j_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064390&Signature=iQkuS0hJxiySvDKU3TwXzKPVq8s%3D" alt="Hierarchical Model Tree Diagram">
+                <p class="image-caption">الشكل 1: النموذج الهرمي - هيكل شجري يوضح علاقات الأب والابن</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🕸️</span> نموذج الشبكة (Network Model) (تحسين على الهرمي)</h3>
+            <ul>
+                <li><strong>التحسين:</strong> يسمح <strong>بعلاقات كثير لكثير</strong></li>
+                <li><strong>الميزة الرئيسية:</strong> إمكانية وجود سجلات آباء متعددة</li>
+                <li><strong>القيود الرئيسية:</strong>
+                    <ul>
+                        <li>التغيرات الهيكلية تتطلب تغييرات في جميع برامج التطبيق</li>
+                        <li>مصفوفة مؤشرات معقدة</li>
+                        <li>صعب الصيانة</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <div class="image-container">
+                <img src="https://qc4n.bigmodel.cn/17765JP8n_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064369&Signature=DLKFA8sTXMT1sjel%2BJvmUL7vOvc%3D" alt="Network Model Diagram">
+                <p class="image-caption">الشكل 2: نموذج الشبكة - علاقات كثير لكثير</p>
+            </div>
+        </div>
+        
+        <div class="content-card highlight">
+            <h3 class="section-subtitle"><span class="emoji">🎯</span> المرحلة 2: الأنظمة القائمة على النموذج العلائقي (Relational Model) (1970-الحاضر) ⭐ المهيمن</h3>
+            <ul>
+                <li><strong>تقديمه:</strong> 1970 بواسطة E.F. Codd (IBM Research)</li>
+                <li><strong>الثورة:</strong> البيانات مخزنة في <strong>جداول بسيطة</strong> (relations)</li>
+                <li><strong>مزايا RDBMS:</strong>
+                    <ul class="checkmark-list">
+                        <li><strong>Accuracy (الدقة)</strong> - قيود سلامة البيانات</li>
+                        <li><strong>Ease of use (سهولة الاستخدام)</strong> - SQL بديهي</li>
+                        <li><strong>Collaboration (التعاون)</strong> - مستخدمون متعددون يمكنهم العمل معًا</li>
+                        <li><strong>Security (الأمان)</strong> - آليات التحكم في الوصول</li>
+                    </ul>
+                </li>
+            </ul>
+            <p><strong>لماذا انتصر:</strong> فصل هيكل البيانات عن منطق التطبيق!</p>
+            
+            <div class="image-container">
+                <img src="https://qc4n.bigmodel.cn/17765LUlH_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064398&Signature=gmU3yYEL%2BleeJpW53RMXBFp0kgc%3D" alt="Relational Model Tables Example">
+                <p class="image-caption">الشكل 3: النموذج العلائقي - البيانات منظمة في جداول مترابطة</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🔵</span> المرحلة 3: نموذج قاعدة البيانات الموجه للكائنات (Object-Oriented) (1990s-الحاضر)</h3>
+            <ul>
+                <li><strong>المفهوم:</strong> قاعدة البيانات كمجموعة من <strong>الكائنات</strong> (عناصر برمجية قابلة لإعادة الاستخدام)</li>
+                <li><strong>الميزات:</strong> طرق وخصائص مرتبطة (مثل OOP)</li>
+                <li><strong>مزايا OO DBM:</strong>
+                    <ul class="checkmark-list">
+                        <li>سهولة حفظ/استرجاع البيانات المعقدة بسرعة</li>
+                        <li>التكامل مع لغات البرمجة الموجهة للكائنات</li>
+                        <li>أسهل لنمذجة المشكلات الواقعية المتقدمة</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="memory-aid">
+            <strong>⏰ ملخص الجدول الزمني</strong><br>
+            <table>
+                <tr><th>العصر</th><th>النموذج</th><th>الحالة</th></tr>
+                <tr><td>1960s-70s</td><td>Hierarchical (الهرمي)</td><td>مهمل</td></tr>
+                <tr><td>1960s-70s</td><td>Network (الشبكي)</td><td>مهمل</td></tr>
+                <tr><td>1970-الحاضر</td><td><strong>Relational (العلائقي)</strong></td><td><strong>مهيمن ✅</strong></td></tr>
+                <tr><td>1990s-الحاضر</td><td>Object-Oriented (الموجه للكائنات)</td><td>استخدام متخصص</td></tr>
+            </table>
+        </div>
+        
+        <div class="exam-tip">
+            <strong>🎯 مواضيع عالية العائد في الامتحان</strong><br>
+            1. <strong>مزايا النموذج العلائقي</strong> (الأهم!)<br>
+            2. <strong>قيود النماذج الهرمية/الشبكية</strong><br>
+            3. <strong>لماذا حل النموذج العلائقي محل النماذج السابقة</strong>
+        </div>
+    </section>
+
+    <!-- SECTION 4: DBMS FUNCTIONALITY -->
+    <section id="functionality">
+        <h2 class="section-title"><span class="emoji">⚙️</span> 4. وظائف DBMS - ماذا يفعل DBMS؟</h2>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">📝</span> 1. Define (التعريف)</h3>
+            <p>تعريف قاعدة بيانات محددة من حيث:</p>
+            <ul>
+                <li><strong>أنواع البيانات</strong> (integer, string, date, إلخ)</li>
+                <li><strong>الهياكل</strong> (جداول، relations, schemas)</li>
+                <li><strong>القيود</strong> (قواعد مثل المفاتيح الأولية والخارجية، قواعد التحقق)</li>
+            </ul>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">📦</span> 2. Construct or Load (البناء أو التحميل)</h3>
+            <p>تحميل محتويات قاعدة البيانات الأولية على وسيط تخزين ثانوي (قرص صلب، SSD).</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🔄</span> 3. Manipulating the Database (معالجة قاعدة البيانات)</h3>
+            <p><strong>Retrieval (الاسترجاع/الاستعلام):</strong> استعلام البيانات، إنشاء التقارير</p>
+            <p><strong>Modification (التعديل):</strong></p>
+            <ul>
+                <li><strong>Insertions (الإدراج)</strong> - إضافة سجلات جديدة</li>
+                <li><strong>Deletions (الحذف)</strong> - إزالة السجلات</li>
+                <li><strong>Updates (التحديث)</strong> - تغيير البيانات الموجودة</li>
+            </ul>
+            <p><strong>طرق الوصول:</strong> عبر تطبيقات الويب، واجهات برمجة التطبيقات</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">👥</span> 4. Processing and Sharing (المعالجة والمشاركة)</h3>
+            <ul>
+                <li>التعامل مع <strong>المستخدمين المتزامنين</strong> (عدة أشخاص في وقت واحد)</li>
+                <li>إدارة <strong>برامج التطبيقات</strong> في وقت واحد</li>
+                <li>الحفاظ على جميع البيانات <strong>صالحة ومتسقة</strong></li>
+            </ul>
+        </div>
+        
+        <div class="image-container">
+            <img src="https://qc4n.bigmodel.cn/177651lM7_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064371&Signature=qeUdSvZgeWTV4eKKocyu84sxvYQ%3D" alt="Simplified Database System Environment">
+            <p class="image-caption">الشكل 4: بنية نظام قاعدة البيانات المبسطة - يوضح الطبقات من المستخدمين إلى البيانات المخزنة</p>
+        </div>
+        
+        <div class="key-point">
+            <strong>💡 مثال واقعي: شركة الهاتف (AT&T)</strong><br>
+            المعلومات المدارة: سجلات العملاء 👤، سجلات الموظفين 👥، سجلات الإدارة 📊، معلومات الفوترة 💰، أوامر خدمة العملاء 🎫<br><br>
+            <strong>بدون DBMS:</strong> فوضى! كل قسم لديه ملفات منفصلة، بيانات مكررة في كل مكان.<br>
+            <strong>مع DBMS:</strong> منظم! مصدر واحد للحقيقة، وصول متحكم فيه، بدون تكرار.
+        </div>
+    </section>
+
+    <!-- SECTION 5: WHY USE A DBMS -->
+    <section id="why-dbms">
+        <h2 class="section-title"><span class="emoji">❌✅</span> 5. لماذا نستخدم DBMS؟ - المشكلة والحل</h2>
+        
+        <div class="content-card warning">
+            <h3 class="section-subtitle"><span class="emoji">❌</span> المشكلة: الحياة بدون DBMS (نهج معالجة الملفات)</h3>
+            
+            <p><strong>السيناريو:</strong> أقسام متعددة (الطلبات، المحاسبة، الرواتب) كل منها يحافظ على ملفاته وبرامجه الخاصة.</p>
+            
+            <p><strong>المشكلات التي تمت مواجهتها:</strong></p>
+            
+            <ol>
+                <li>
+                    <strong>🔄 Program-Data Dependence (اعتماد البرنامج على البيانات)</strong><br>
+                    جميع البرامج تحافظ على metadata لكل ملف تستخدمه. تغيير تنسيق الملف → يجب تغيير جميع البرامج التي تستخدمه.<br>
+                    <em>مثال:</em> إذا تغير حقل عنوان العميل من 30 إلى 50 حرفًا، يجب إعادة كتابة كل برنامج!
+                </li>
+                
+                <li>
+                    <strong>📋 Duplication of Data (تكرار البيانات)</strong><br>
+                    أنظمة مختلفة لديها <strong>نسخ منفصلة</strong> من نفس البيانات.<br>
+                    مساحة تخزين ضائعة + خطر عدم الاتساق (تحديث نسخة واحدة، نسيان الأخرى).
+                </li>
+                
+                <li>
+                    <strong>🔒 Limited Data Sharing (مشاركة البيانات المحدودة)</strong><br>
+                    لا يوجد تحكم مركزي. كل تطبيق معزول. لا يمكن دمج البيانات بسهولة من مصادر مختلفة.
+                </li>
+                
+                <li>
+                    <strong>⏳ Lengthy Development Times (أوقات تطوير طويلة)</strong><br>
+                    يجب على المبرمجين تصميم تنسيقات الملفات الخاصة بهم. جهد مكرر عبر الفرق. وقت طويل للوصول إلى السوق.
+                </li>
+                
+                <li>
+                    <strong>🔧 Excessive Program Maintenance (صيانة برامج مفرطة)</strong><br>
+                    <strong>80% من ميزانية تقنية المعلومات</strong> تُنفق على الصيانة! تحديثات مستمرة عند تغيير تنسيقات البيانات.
+                </li>
+            </ol>
+            
+            <div class="image-grid">
+                <div class="image-grid-item">
+                    <img src="https://qc4n.bigmodel.cn/177654Z48_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064419&Signature=Uw%2FTD%2BVoOWq5dGKQlP%2BBKUSabC8%3D" alt="Without DBMS Scenario">
+                    <p class="image-caption">بدون DBMS: لا يوجد تحكم مركزي</p>
+                </div>
+                <div class="image-grid-item">
+                    <img src="https://qc4n.bigmodel.cn/17765mFyZ_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064372&Signature=2AQ2PwHjvvWmbWi5f0NhFj%2BUj1M%3D" alt="With DBMS Scenario">
+                    <p class="image-caption">مع DBMS: تنسيق مركزي</p>
+                </div>
+            </div>
+            
+            <div class="image-container">
+                <img src="https://qc4n.bigmodel.cn/177658xUV_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064384&Signature=TH%2B8dY5xg2GVGF8V4mNaLpwWEnY%3D" alt="Duplicate Data Problem">
+                <p class="image-caption">الشكل 5: مشكلة تكرار البيانات - نفس ملف العميل الرئيسي موجود في أقسام متعددة</p>
+            </div>
+        </div>
+        
+        <div class="content-card success">
+            <h3 class="section-subtitle"><span class="emoji">✅</span> الحل: نهج قاعدة البيانات</h3>
+            
+            <p><strong>مفهوم المستودع المركزي:</strong></p>
+            <ul class="checkmark-list">
+                <li><strong>مستودع واحد</strong> يحافظ على البيانات</li>
+                <li>مُعرَّف <strong>مرة واحدة</strong>، يُ Accessed بواسطة <strong>مستخدمين متنوعين</strong></li>
+                <li>مدار بواسطة <strong>وكيل تحكم (DBMS)</strong></li>
+                <li>مخزن في <strong>شكل قياسي ومريح</strong></li>
+            </ul>
+            
+            <div class="image-container">
+                <img src="https://qc4n.bigmodel.cn/17765QtHk_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064418&Signature=e%2B9NCR%2FTl0KQd1ZZTQKAf8rHRIY%3D" alt="Database Solution Diagram">
+                <p class="image-caption">الشكل 6: الحل - قاعدة بيانات مركزية واحدة يتم الوصول إليها عبر DBMS من قبل جميع الأنظمة</p>
+            </div>
+            
+            <p><strong>كيف يحل DBMS هذه المشاكل:</strong></p>
+            <table>
+                <tr><th>المشكلة</th><th>حل DBMS</th></tr>
+                <tr><td>Program-Data Dependence</td><td><strong>Data Abstraction (تجريد البيانات)</strong> - البرامج لا تحتاج تفاصيل التخزين الفيزيائي</td></tr>
+                <tr><td>Duplication (التكرار)</td><td><strong>Centralized control (تحكم مركزي)</strong> - نسخة واحدة مشتركة بين الجميع</td></tr>
+                <tr><td>Limited Sharing (مشاركة محدودة)</td><td><strong>Multi-user support (دعم متعدد المستخدمين)</strong> - وصول متزامن مع تنسيق</td></tr>
+                <tr><td>Long Development (تطويل)</td><td><strong>Standardized interfaces (واجهات قياسية)</strong> - SQL, APIs تقلل البرمجة</td></tr>
+                <tr><td>High Maintenance (صيانة عالية)</td><td><strong>Self-describing nature (طبيعة ذاتية الوصف)</strong> - الكتالوج يخزن metadata تلقائيًا</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 6: CHARACTERISTICS -->
+    <section id="characteristics">
+        <h2 class="section-title"><span class="emoji">🌟</span> 6. خصائص نهج قاعدة البيانات</h2>
+        
+        <div class="content-card highlight">
+            <h3 class="section-subtitle"><span class="emoji">📖</span> 1. Self-Describing Nature (الطبيعة ذاتية الوصف)</h3>
+            <ul>
+                <li><strong>كتالوج DBMS (dictionary)</strong> يخزن وصف قاعدة البيانات: هياكل البيانات، أنواع البيانات، القيود</li>
+                <li><strong>Metadata = Data about data (بيانات عن البيانات)</strong></li>
+                <li>قاعدة البيانات تحتوي ليس فقط على البيانات، بل أيضًا على وصفها الخاص!</li>
+            </ul>
+            <p><em>مثال:</em> في قاعدة بيانات جامعية، الكتالوج يعرف أن علاقة STUDENT بها 4 أعمدة (Name, Student_number, Class, Major).</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🛡️</span> 2. Insulation Between Programs and Data (العزل بين البرامج والبيانات)</h3>
+            <ul>
+                <li><strong>Data Abstraction (تجريد البيانات):</strong> البرامج لا تحتاج تفاصيل التخزين الفيزيائي</li>
+                <li>يمكن تغيير هياكل البيانات/تنظيم التخزين <strong>بدون تغيير البرامج</strong></li>
+                <li>يُسمى أيضًا <strong>Program-Data Independence (استقلال البرنامج عن البيانات)</strong></li>
+            </ul>
+            <p><strong>قبل DBMS:</strong> تغيير تنسيق السجل → إعادة كتابة كل برنامج</p>
+            <p><strong>مع DBMS:</strong> تغيير هيكل التخزين → البرامج لا تزال تعمل! (via views/mapping)</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">👁️</span> 3. Support of Multiple Views of Data (دعم وجهات نظر متعددة للبيانات)</h3>
+            <ul>
+                <li><strong>View = Virtual subset of database (مجموعة فرعية افتراضية من قاعدة البيانات)</strong></li>
+                <li>كل مستخدم يرى فقط البيانات ذات الصلة به</li>
+                <li>مشتقة من الجداول الأساسية ولكن <strong>غير مخزنة صراحة</strong></li>
+            </ul>
+            <p><strong>مثال:</strong> الطالب يرى الدرجات/الجدول؛ المحاضر يرى القوائم/التقارير؛ مسجل الطلاب يرى جميع السجلات. الكل من نفس قاعدة البيانات!</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🤝</span> 4. Sharing of Data & Multiuser Transaction Processing (مشاركة البيانات ومعالجة المعاملات متعددة المستخدمين)</h3>
+            <ul>
+                <li><strong>مستخدمون/برامج متعددة تصل في وقت واحد</strong></li>
+                <li><strong>Concurrency Control (تحكم التزامني):</strong> يضمن أن التحديثات لا تتعارض</li>
+                <li><strong>خصائص Transaction:</strong> Atomicity (الكل أو لا شيء)، Isolation (يبدو أنه يعمل بمفرده)</li>
+            </ul>
+        </div>
+        
+        <div class="image-grid">
+            <div class="image-grid-item">
+                <img src="https://qc4n.bigmodel.cn/17765V2f7_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064380&Signature=NoAWRMUnXXwizJjYFtQQ4lxzOWo%3D" alt="University Database Example">
+                <p class="image-caption">مثال على قاعدة بيانات جامعية - جداول مترابطة متعددة</p>
+            </div>
+            <div class="image-grid-item">
+                <img src="https://qc4n.bigmodel.cn/17765eoHp_cropped.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1808064402&Signature=8tN8qbIA5x%2FWHTmvvBl5ItLgbRI%3D" alt="Database Catalog Example">
+                <p class="image-caption">كتالوج قاعدة البيانات - هيكل Metadata ذاتي الوصف</p>
+            </div>
+        </div>
+        
+        <div class="key-point">
+            <strong>➕ وظائف إضافية لـ DBMS:</strong><br>
+            ✅ Protection/Security - منع الوصول غير المصرح به<br>
+            ✅ Active Processing - Triggers, rules, إجراءات داخلية<br>
+            ✅ Presentation/Visualization - تقارير، لوحات معلومات<br>
+            ✅ Maintenance Tools - النسخ الاحتياطي، الاسترداد، التطور بمرور الوقت
+        </div>
+        
+        <div class="exam-tip">
+            <strong>🎯 حرج للامتحان: مقارنة الخصائص</strong><br>
+            <table>
+                <tr><th>الخاصية</th><th>ما تعنيه</th><th>لماذا مهمة</th></tr>
+                <tr><td>Self-describing (ذاتية الوصف)</td><td>تحتوي على catalog/metadata</td><td>توثيق تلقائي</td></tr>
+                <tr><td>Program-data independence (استقلال البرنامج عن البيانات)</td><td>تغيير البيانات دون تغيير البرامج</td><td>تقليل تكلفة الصيانة</td></tr>
+                <tr><td>Multiple views (وجهات نظر متعددة)</td><td>جداول افتراضية مخصصة لكل مستخدم</td><td>أمان + راحة</td></tr>
+                <tr><td>Multiuser sharing (مشاركة متعددة المستخدمين)</td><td>وصول متزامن مع تحكم</td><td>يدعم احتياجات المؤسسات</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 7: ADVANTAGES -->
+    <section id="advantages">
+        <h2 class="section-title"><span class="emoji">✨</span> 7. مزايا استخدام نهج DBMS</h2>
+        
+        <div class="content-card success">
+            <h3 class="section-subtitle"><span class="emoji">📉</span> 1. Controlling Redundancy (التحكم في التكرار)</h3>
+            <p>تخزين البيانات <strong>مرة واحدة</strong>، الإشارة إليها في كل مكان. يزيل المساحة الضائعة ويمنع عدم الاتساق.</p>
+            <p><strong>قبل:</strong> عنوان العميل مخزن في 5 ملفات → تحديث 5 مرات!</p>
+            <p><strong>بعد:</strong> عنوان العميل مخزن مرة واحدة → تحديث 1 مرة! ✅</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🔐</span> 2. Restricting Unauthorized Access (تقييد الوصول غير المصرح به)</h3>
+            <p><strong>آليات الأمان:</strong> مصادقة المستخدم، مستويات التفويض، التشفير، أمان قائم على Views.</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">⚡</span> 3. Providing Storage Structures for Efficient Querying (توفير هياكل تخزين للاستعلام الفعال)</h3>
+            <p><strong>Indexes (فهارس)</strong> (مثل فهارس الكتاب تسرع البحث)، <strong>Hashing</strong>، <strong>Clustering</strong>، <strong>Query optimization</strong>.</p>
+            <p><strong>النتيجة:</strong> استعلامات كانت تستغرق دقائق أصبحت تأخذ ثوانٍ! 🚀</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">💾</span> 4. Backup and Recovery Services (خدمات النسخ الاحتياطي والاسترداد)</h3>
+            <p><strong>نسخ احتياطي تلقائي</strong>، التراجع عن المعاملات الفاشلة، الاستعادة من نقطة نسخ احتياطي، تسجيل journaling (تسجيل جميع التغييرات). يحمي من الأعطال والأخطاء وفشل العتاد.</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🖥️</span> 5. Providing Multiple Interfaces (توفير واجهات متعددة)</h3>
+            <p>طرق وصول مختلفة لمستخدمين مختلفين: لغات الاستعلام (SQL)، واجهات برمجة التطبيقات (JDBC, ODBC)، واجهات GUI، واجهات الويب، مولدات التقارير، تطبيقات الجوال.</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🚀</span> 6. Reduced Application Development Time (تقليل وقت تطوير التطبيقات)</h3>
+            <p>لا حاجة لكتابة كود إدارة الملفات من الصفر. DBMS يوفر: إدارة التخزين، التحكم التزامني، خدمات الاسترداد، معالجة الاستعلامات، فرض السلامة.</p>
+            <p><strong>ركز على منطق الأعمال، وليس الأساسيات!</strong> 💡</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">✓</span> 7. Enforcing Integrity Constraints (فرض قيود السلامة)</h3>
+            <p>قواعد جودة البيانات تُفرض تلقائيًا: المفاتيح الأولية، المفاتيح الخارجية، قيود المجال، قواعد الأعمال (triggers مخصصة).</p>
+        </div>
+        
+        <div class="content-card">
+            <h3 class="section-subtitle"><span class="emoji">🔄</span> 8. Data Independence (استقلالية البيانات)</h3>
+            <p><strong>Physical Independence (استقلالية فيزيائية):</strong> تغيير جهاز/طريقة التخزين دون التأثير على البرامج.</p>
+            <p><strong>Logical Independence (استقلالية منطقية):</strong> إضافة حقول/جداول جديدة دون كسر البرامج القديمة.</p>
+            <p>اجعل تطبيقاتك مستقبلية! 🔮</p>
+        </div>
+        
+        <div class="memory-aid">
+            <strong>🎯 أهم مزايا الامتحان (ترتيب الأولوية):</strong><br>
+            1. <strong>Controlling Redundancy (التحكم في التكرار)</strong> (الأكثر تكرارًا!)<br>
+            2. <strong>Program-data Independence (استقلال البرنامج عن البيانات)</strong><br>
+            3. <strong>Enforcing Integrity Constraints (فرض قيود السلامة)</strong><br>
+            4. <strong>Backup/recovery (النسخ الاحتياطي/الاسترداد)</strong>
+        </div>
+    </section>
+
+    <!-- SECTION 8: QUICK REVISION -->
+    <section id="revision">
+        <div class="revision-section">
+            <div class="revision-header">📋 ورقة غش المراجعة السريعة - للامتحان</div>
+            
+            <h3 class="section-subtitle mt-20"><span class="emoji">🔑</span> التعريفات الأساسية (احفظ هذه!)</h3>
+            
+            <div class="definition-box">
+                <strong>Database (قاعدة البيانات):</strong> مجموعة من البيانات المرتبطة تمثل جانبًا من العالم الحقيقي (miniworld/UoD)
+            </div>
+            
+            <div class="definition-box">
+                <strong>DBMS:</strong> حزمة برمجية لتعريف وبناء وصيانة قواعد البيانات المحوسبة
+            </div>
+            
+            <div class="definition-box">
+                <strong>Database System (نظام قاعدة البيانات):</strong> برنامج DBMS + البيانات (+ أحيانًا التطبيقات)
+            </div>
+            
+            <div class="definition-box">
+                <strong>Meta-data (البيانات الوصفية):</strong> بيانات عن البيانات (تعريف الهيكل المخزن في catalog/dictionary)
+            </div>
+            
+            <div class="definition-box">
+                <strong>Transaction (المعاملة):</strong> وحدة عمل منطقية تحتوي عمليات قراءة/كتابة
+            </div>
+            
+            <div class="definition-box">
+                <strong>View (العرض):</strong> مجموعة فرعية افتراضية من قاعدة البيانات (مشتقة، غير مخزنة صراحة)
+            </div>
+            
+            <div class="definition-box">
+                <strong>UoD (Miniworld - العالم المصغر):</strong> جزء من العالم الحقيقي ممثل في قاعدة البيانات
+            </div>
+            
+            <h3 class="section-subtitle mt-20"><span class="emoji">📝</span> ملاحظات مهمة</h3>
+            
+            <div class="key-point">
+                <strong>Self-Describing Nature (الطبيعة ذاتية الوصف):</strong> كتالوج DBMS يخزن وصفه الخاص (metadata). يحتوي تعريفات الهيكل، القيود، أنواع البيانات. يتيح التوثيق التلقائي.
+            </div>
+            
+            <div class="key-point">
+                <strong>Program-Data Independence (استقلال البرنامج عن البيانات):</strong> يمكن تغيير هيكل/تنظيم تخزين البيانات دون تغيير برامج التطبيق. يتحقق عبر طبقات التجريد. ميزة كبيرة تقلل تكلفة الصيانة.
+            </div>
+            
+            <div class="key-point">
+                <strong>ACID Properties (خصائص المعاملات):</strong><br>
+                • <strong>A</strong>tomicity (الذرية): التنفيذ الكلي أو لا شيء<br>
+                • <strong>C</strong>onsistency (الاتساق): انتقالات حالة صالحة فقط<br>
+                • <strong>I</strong>solation (العزل): المعاملات المتزامنة لا تتداخل<br>
+                • <strong>D</strong>urability (الاستدامة): التغييرات الملتزم بها دائمة
+            </div>
+            
+            <div class="key-point">
+                <strong>Relational Model Dominance (هيمنة النموذج العلائقي):</strong> قُدم 1970 (E.F. Codd, IBM). البيانات منظمة في جداول (relations). يستخدم لغة SQL. المزايا: Accuracy, Ease of use, Collaboration, Security. حل محل النماذج الهرمية/الشبكية بسبب المرونة.
+            </div>
+            
+            <h3 class="section-subtitle mt-20"><span class="emoji">⚠️</span> أخطاء شائعة لتجنبها</h3>
+            
+            <div class="mistake-box">
+                <strong>الخطأ 1: الخلط بين DBMS وقاعدة البيانات</strong><br>
+                ❌ خطأ: "لدينا DBMS مع معلومات العملاء"<br>
+                ✅ صحيح: "لدينا <strong>قاعدة بيانات</strong> يديرها <strong>DBMS</strong>"<br>
+                <strong>حيلة الذاكرة:</strong> DBMS = الأداة، Database = المحتوى
+            </div>
+            
+            <div class="mistake-box">
+                <strong>الخطأ 2: الاعتقاد بأن Views هي نسخ مخزنة</strong><br>
+                ❌ خطأ: "Views هي نسخ من البيانات لكل مستخدم"<br>
+                ✅ صحيح: "Views هي <strong>نوافذ افتراضية</strong> - مشتقة عند الطلب، غير مخزنة بشكل منفصل"<br>
+                <strong>تشبيه:</strong> View مثل بحث/فلتر محفوظ، وليس نسخة فوتوكوبية
+            </div>
+            
+            <div class="mistake-box">
+                <strong>الخطأ 3: الخلط بين DDL و DML</strong><br>
+                ❌ خطأ: "INSERT هو DDL لأنه يضيف شيئًا"<br>
+                ✅ صحيح: "INSERT هو <strong>DML</strong> (يتلاعب بالبيانات); CREATE هو <strong>DDL</strong> (يعرف الهيكل)"<br>
+                <strong>مساعد ذاكرة:</strong> DDL = <strong>D</strong>efine (تعريف الهيكل)، DML = <strong>M</strong>anipulate (معالجة البيانات)
+            </div>
+            
+            <div class="mistake-box">
+                <strong>الخطأ 4: التقليل من مشاكل التكرار</strong><br>
+                ❌ اعتقاد: "تكرار البيانات ليست مشكلة كبيرة"<br>
+                ✅ الواقع: يسبب <strong>عدم اتساق</strong>، يهدر مساحة، يعقد التحديثات<br>
+                <strong>نقطة رئيسية:</strong> DBMS المركزي يزيل التكرار غير المتحكم فيه
+            </div>
+            
+            <h3 class="section-subtitle mt-20"><span class="emoji">🎯</span> نقاط ملخصة (مراجعة اللحظة الأخيرة)</h3>
+            
+            <div class="content-card">
+                <p><strong>لماذا DBMS؟</strong></p>
+                <ul class="checkmark-list">
+                    <li>التحكم في التكرار</li>
+                    <li>تقييد الوصول غير المصرح به</li>
+                    <li>توفير هياكل تخزين/فهارس فعالة</li>
+                    <li>تقديم النسخ الاحتياطي/الاسترداد</li>
+                    <li>واجهات متعددة لمستخدمين مختلفين</li>
+                    <li>تقليل وقت التطوير</li>
+                    <li>فرض قيود السلامة</li>
+                    <li>توفير استقلالية البيانات</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>الخصائص الرئيسية:</strong></p>
+                <ul class="checkmark-list">
+                    <li>ذاتي الوصف (يحتوي كتالوج)</li>
+                    <li>استقلال البرنامج عن البيانات</li>
+                    <li>دعم وجهات النظر المتعددة</li>
+                    <li>معالجة المعاملات متعددة المستخدمين</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>أدوار المستخدمين الرئيسية:</strong></p>
+                <ul>
+                    <li><strong>DBA:</strong> يدير، يفوض، يراقب</li>
+                    <li><strong>Designer (المصمم):</strong> يعرّف الهيكل/المحتوى/القيود</li>
+                    <li><strong>End-user (المستخدم النهائي):</strong> استعلامات، تقارير، بعض التحديثات</li>
+                    <li><strong>Analyst (المحلل):</strong> يحدد المتطلبات</li>
+                    <li><strong>Programmer (المبرمج):</strong> ينفذ التطبيقات</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>لغات DBMS:</strong></p>
+                <ul>
+                    <li><strong>DDL:</strong> Define (CREATE, ALTER, DROP)</li>
+                    <li><strong>DML:</strong> Manipulate (SELECT, INSERT, UPDATE, DELETE)</li>
+                    <li><strong>QL:</strong> Query (SELECT - مركّز على الاسترجاع)</li>
+                    <li><strong>GPL:</strong> General-purpose host languages (Java, Python, C++)</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>مراحل التصميم (الترتيب!):</strong></p>
+                <ol>
+                    <li>Requirements specification & analysis (تحديد المتطلبات والتحليل)</li>
+                    <li>Conceptual design (تصميم مفاهيمي - ER diagrams)</li>
+                    <li>Logical design (تصميم منطقي - tables/schema)</li>
+                    <li>Physical design (تصميم فيزيائي - ضبط الأداء)</li>
+                </ol>
+            </div>
+            
+            <div class="memory-aid mt-20">
+                <strong>⭐ مواضيع عالية العائد في الامتحان (ترتيب الأولوية):</strong><br>
+                1. التعريفات (Database, DBMS, Meta-data, Transaction, View)<br>
+                2. مزايا DBMS (خاصة التحكم في التكرار، الاستقلالية)<br>
+                3. خصائص ACID (احفظ ما تعنيه كل حرف!)<br>
+                4. خصائص DBMS (ذاتي الوصف، views، استقلالية)<br>
+                5. أدوار المستخدمين (مسؤوليات DBA مقابل المصمم)<br>
+                6. DDL مقابل DML (اعرف أي أوامر تنتمي لأي)<br>
+                7. مزايا النموذج العلائقي (لماذا حل محل الهرمي/الشبكي)<br>
+                8. مشاكل معالجة الملفات (التكرار، الاعتماد، العزل)<br>
+                9. مراحل التصميم (الترتيب وما يحدث في كل مرحلة)<br>
+                10. أساسيات التحكم التزامني (لماذا مطلوب، ماذا يفعل)
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: PRACTICE QUESTIONS -->
+    <section id="practice">
+        <h2 class="section-title"><span class="emoji">📝</span> أسئلة التمرين - اختبر معرفتك</h2>
+        
+        <div class="question-block">
+            <span class="question-type">القسم A: MCQs (اختيار من متعدد)</span>
+            <h3 class="section-subtitle">أسئلة الاختيار من متعدد</h3>
+            
+            <p class="question-text"><strong>Q1.</strong> ماذا تعني اختصار DBMS؟</p>
+            <ul class="options-list">
+                <li>a) Database Management System</li>
+                <li>b) Data Manipulation Standard</li>
+                <li>c) Database Maintenance Software</li>
+                <li>d) Digital Memory Storage System</li>
+            </ul>
+            
+            <p class="question-text mt-20"><strong>Q2.</strong> أي مما يلي ليس ميزة لاستخدام DBMS؟</p>
+            <ul class="options-list">
+                <li>a) Controlling redundancy (التحكم في التكرار)</li>
+                <li>b) Restricting unauthorized access (تقييد الوصول غير المصرح به)</li>
+                <li>c) Increasing data duplication (زيادة تكرار البيانات)</li>
+                <li>d) Providing backup and recovery (تقديم النسخ الاحتياطي والاسترداد)</li>
+            </ul>
+            
+            <p class="question-text mt-20"><strong>Q3.</strong> الطبيعة ذاتية الوصف لنظام قاعدة البيانات تعني:</p>
+            <ul class="options-list">
+                <li>a) قاعدة البيانات يمكن أن تصف نفسها للمستخدمين</li>
+                <li>b) كتالوج DBMS يخزن وصف قاعدة البيانات (metadata)</li>
+                <li>c) المستخدمون يجب أن يصفوا احتياجاتهم لقاعدة البيانات</li>
+                <li>d) قاعدة البيانات تحتوي فقط على أوصاف نصية</li>
+            </ul>
+            
+            <p class="question-text mt-20"><strong>Q4.</strong> أي خاصية تضمن أن إما جميع العمليات في معاملة تكتمل بنجاح، أو لا شيء يكتمل؟</p>
+            <ul class="options-list">
+                <li>a) Consistency (الاتساق)</li>
+                <li>b) Isolation (العزل)</li>
+                <li>c) Atomicity (الذرية)</li>
+                <li>d) Durability (الاستدامة)</li>
+            </ul>
+            
+            <p class="question-text mt-20"><strong>Q5.</strong> أي لغة تُستخدم لتعريف هيكل قاعدة البيانات (schema)؟</p>
+            <ul class="options-list">
+                <li>a) DML (Data Manipulation Language)</li>
+                <li>b) DQL (Data Query Language)</li>
+                <li>c) DDL (Data Definition Language)</li>
+                <li>d) GPL (General Purpose Language)</li>
+            </ul>
+            
+            <p class="question-text mt-20"><strong>Q6.</strong> View في قاعدة البيانات هو:</p>
+            <ul class="options-list">
+                <li>a) نسخة فيزيائية من البيانات لكل مستخدم</li>
+                <li>b) مجموعة فرعية افتراضية من قاعدة البيانات مشتقة من الجداول الأساسية</li>
+                <li>c) نسخة احتياطية من قاعدة البيانات بأكملها</li>
+                <li>d) قاعدة بيانات منفصلة لكل مستخدم</li>
+            </ul>
+            
+            <p class="question-text mt-20"><strong>Q7.</strong> من المسؤول عن تفويض الوصول إلى قاعدة البيانات وتنسيق استخدامها؟</p>
+            <ul class="options-list">
+                <li>a) Database Designer (مصمم قاعدة البيانات)</li>
+                <li>b) End User (المستخدم النهائي)</li>
+                <li>c) Database Administrator (DBA) (مدير قاعدة البيانات)</li>
+                <li>d) Application Programmer (مبرمج التطبيقات)</li>
+            </ul>
+            
+            <p class="question-text mt-20"><strong>Q8.</strong> القيد الرئيسي لنموذج قاعدة البيانات الهرمي كان:</p>
+            <ul class="options-list">
+                <li>a) Lack of security features (نقص ميزات الأمان)</li>
+                <li>b) Operational inefficiencies and structural rigidity (عدم الكفاءة التشغيلية والصلابة الهيكلية)</li>
+                <li>c) Too much data duplication (تكرار بيانات مفرط)</li>
+                <li>d) Difficulty in creating tables (صعوبة إنشاء الجداول)</li>
+            </ul>
+            
+            <p class="question-text mt-20"><strong>Q9.</strong> أي مما يلي مثال على أمر DML؟</p>
+            <ul class="options-list">
+                <li>a) CREATE TABLE</li>
+                <li>b) ALTER DATABASE</li>
+                <li>c) UPDATE student SET grade='A'</li>
+                <li>d) DROP INDEX</li>
+            </ul>
+            
+            <p class="question-text mt-20"><strong>Q10.</strong> Program-data Independence (استقلال البرنامج عن البيانات) يعني:</p>
+            <ul class="options-list">
+                <li>a) البرامج لا تستطيع الوصول إلى البيانات</li>
+                <li>b) يمكنك تغيير هيكل تخزين البيانات دون تغيير برامج التطبيق</li>
+                <li>c) البيانات موجودة بشكل مستقل عن البرامج</li>
+                <li>d) البرامج مكتوبة بشكل مستقل عن بعضها البعض</li>
+            </ul>
+        </div>
+        
+        <div class="question-block">
+            <span class="question-type">القسم B: True or False (صح أو خطأ)</span>
+            <h3 class="section-subtitle">أسئلة صح أو خطأ</h3>
+            
+            <ol>
+                <li class="question-text">نظام قاعدة البيانات يشمل البيانات فقط، وليس البرنامج لإدارتها. ( )</li>
+                <li class="question-text">النموذج العلائقي قُدم في 1970 وأصبح نموذج قاعدة البيانات المهيمن. ( )</li>
+                <li class="question-text">المستخدمون النهائيون مسؤولون عن تعريف هيكل قاعدة البيانات وقيودها. ( )</li>
+                <li class="question-text">المعاملة يجب أن تظهر خصائص atomicity, consistency, isolation, durability (ACID). ( )</li>
+                <li class="question-text">Views هي نسخ فيزيائية مخزنة من مجموعات البيانات الفرعية لكل مستخدم. ( )</li>
+                <li class="question-text">أوامر DDL تشمل SELECT, INSERT, UPDATE, DELETE. ( )</li>
+                <li class="question-text">مدير قاعدة البيانات (DBA) مسؤول عن الحصول على موارد العتاد والبرمجيات. ( )</li>
+                <li class="question-text">في نهج معالجة الملفات، أقسام مختلفة قد تحافظ على نسخ منفصلة من نفس البيانات. ( )</li>
+                <li class="question-text">نموذج الشبكة يسمح بعلاقات كثير لكثير بين السجلات. ( )</li>
+                <li class="question-text">OLTP تعني Online Transaction Processing وتتعامل مع معالجة المعاملات في الوقت الفعلي. ( )</li>
+            </ol>
+        </div>
+        
+        <div class="question-block">
+            <span class="question-type">القسم C: Short Answer (إجابات قصيرة)</span>
+            <h3 class="section-subtitle">أسئلة الإجابة القصيرة</h3>
+            
+            <p class="question-text"><strong>SAQ 1.</strong> عرّف المصطلحات التالية في 1-2 جملة لكل منها:<br>
+            a) Database &nbsp;&nbsp; b) DBMS &nbsp;&nbsp; c) Meta-data &nbsp;&nbsp; d) Transaction &nbsp;&nbsp; e) View</p>
+            
+            <p class="question-text mt-20"><strong>SAQ 2.</strong> اذكر واشرح باختصار الخصائص الأربع لـ ACID للمعاملات.</p>
+            
+            <p class="question-text mt-20"><strong>SAQ 3.</strong> ما هي الاختلافات الرئيسية بين نهج معالجة الملفات ونهج قاعدة البيانات؟ اذكر 4 اختلافات على الأقل.</p>
+            
+            <p class="question-text mt-20"><strong>SAQ 4.</strong> صف أدوار ومسؤوليات: a) DBA b) Database Designer c) End-Users (اذكر الأنواع)</p>
+            
+            <p class="question-text mt-20"><strong>SAQ 5.</strong> اشرح لماذا حل نموذج قاعدة البيانات العلائقي محل النماذج الهرمية والشبكية. ما المزايا التي يقدمها؟</p>
+            
+            <p class="question-text mt-20"><strong>SAQ 6.</strong> ما المقصود بـ "program-data independence"؟ لماذا هو مهم؟</p>
+            
+            <p class="question-text mt-20"><strong>SAQ 7.</strong> ميّز بين DDL و DML مع أمثلة للأوامر في كل فئة.</p>
+            
+            <p class="question-text mt-20"><strong>SAQ 8.</strong> اشرح مراحل تصميم قاعدة البيانات الأربع بالترتيب.</p>
+        </div>
+    </section>
+
+    <!-- SECTION 10: ANSWER KEY -->
+    <section id="answers">
+        <h2 class="section-title"><span class="emoji">✅</span> مفتاح الإجابات - تحقق من فهمك</h2>
+        
+        <div class="answer-section">
+            <h3 class="section-subtitle"><span class="emoji">📋</span> القسم A: إجابات MCQ</h3>
+            
+            <table class="answer-table">
+                <thead>
+                    <tr>
+                        <th>السؤال</th>
+                        <th>الإجابة</th>
+                        <th>الشرح</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Q1</strong></td>
+                        <td class="correct-answer">a) Database Management System</td>
+                        <td>التعريف القياسي</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q2</strong></td>
+                        <td class="correct-answer">c) Increasing data duplication</td>
+                        <td>DBMS *يتحكم/يقلل* التكرار، لا يزيده</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q3</strong></td>
+                        <td class="correct-answer">b) DBMS catalog stores metadata</td>
+                        <td>تعريف الطبيعة ذاتية الوصف</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q4</strong></td>
+                        <td class="correct-answer">c) Atomicity</td>
+                        <td>خاصية "الكل أو لا شيء"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q5</strong></td>
+                        <td class="correct-answer">c) DDL (Data Definition Language)</td>
+                        <td>DDL يعرّف الهيكل؛ DML يتعامل مع البيانات</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q6</strong></td>
+                        <td class="correct-answer">b) Virtual subset derived from base tables</td>
+                        <td>Views افتراضية، غير مخزنة فيزيائيًا</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q7</strong></td>
+                        <td class="correct-answer">c) Database Administrator (DBA)</td>
+                        <td>مسؤولية DBMA الأساسية</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q8</strong></td>
+                        <td class="correct-answer">b) Operational inefficiencies and structural rigidity</td>
+                        <td>السبب الرئيسي لتراجع النموذج الهرمي</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q9</strong></td>
+                        <td class="correct-answer">c) UPDATE...</td>
+                        <td>UPDATE هو DML؛ CREATE/ALTER/DROP هم DDL</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q10</strong></td>
+                        <td class="correct-answer">b) Change storage without changing programs</td>
+                        <td>تعريف استقلال البرنامج عن البيانات</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 class="section-subtitle mt-20"><span class="emoji">📋</span> القسم B: إجابات صح/خطأ</h3>
+            
+            <table class="answer-table">
+                <thead>
+                    <tr>
+                        <th>السؤال</th>
+                        <th>الإجابة</th>
+                        <th>الشرح</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>T/F 1</strong></td>
+                        <td class="correct-answer">FALSE (خطأ)</td>
+                        <td>نظام قاعدة البيانات = برنامج DBMS + البيانات (+ التطبيقات)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T/F 2</strong></td>
+                        <td class="correct-answer">TRUE (صحيح)</td>
+                        <td>قُدم 1970 بواسطة E.F. Codd؛ مهيمن حاليًا</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T/F 3</strong></td>
+                        <td class="correct-answer">FALSE (خطأ)</td>
+                        <td>*المصممون* يعرّفون الهيكل؛ المستخدمون النهائيون يستخدمون البيانات</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T/F 4</strong></td>
+                        <td class="correct-answer">TRUE (صحيح)</td>
+                        <td>ACID = Atomicity, Consistency, Isolation, Durability</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T/F 5</strong></td>
+                        <td class="correct-answer">FALSE (خطأ)</td>
+                        <td>Views *افتراضية*، مشتقة عند الطلب، غير مخزنة</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T/F 6</strong></td>
+                        <td class="correct-answer">FALSE (خطأ)</td>
+                        <td>تلك أوامر DML؛ DDL = CREATE, ALTER, DROP</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T/F 7</strong></td>
+                        <td class="correct-answer">TRUE (صحيح)</td>
+                        <td>جزء من واجبات DBMA الإدارية</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T/F 8</strong></td>
+                        <td class="correct-answer">TRUE (صحيح)</td>
+                        <td>التكرار مشكلة رئيسية في معالجة الملفات</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T/F 9</strong></td>
+                        <td class="correct-answer">TRUE (صحيح)</td>
+                        <td>تحسين لنموذج الشبكة على الهرمي</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T/F 10</strong></td>
+                        <td class="correct-answer">TRUE (صحيح)</td>
+                        <td>OLTP = معالجة المعاملات في الوقت الفعلي</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 class="section-subtitle mt-20"><span class="emoji">📋</span> القسم C: نماذج الإجابات القصيرة</h3>
+            
+            <div class="content-card">
+                <p><strong>SAQ 1. التعريفات:</strong></p>
+                <p><strong>a) Database (قاعدة البيانات):</strong> مجموعة من البيانات المرتبطة تمثل جانبًا من العالم الحقيقي (تُسمى miniworld أو Universe of Discourse)، متماسكة منطقيًا ومبنية لغرض محدد.</p>
+                <p><strong>b) DBMS:</strong> حزمة/نظام برمجي مصمم لتعريف وبناء ومعالجة وصيانة قواعد البيانات المحوسبة. يسهل إنشاء وإدارة قواعد البيانات.</p>
+                <p><strong>c) Meta-data (البيانات الوصفية):</strong> بيانات عن البيانات؛ معلومات وصفية عن هيكل قاعدة البيانات (أنواع البيانات، القيود، العلاقات) مخزنة في كتالوج قاعدة البيانات أو dictionary.</p>
+                <p><strong>d) Transaction (المعاملة):</strong> وحدة عمل منطقية لمعالجة قاعدة البيانات تتضمن عملية أو أكثر للوصول إلى قاعدة البيانات (قراءة وكتابة) تنفذ كوحدة indivisible.</p>
+                <p><strong>e) View (العرض):</strong> مجموعة فرعية افتراضية من قاعدة البيانات مشتقة من الجداول الأساسية لكن غير مخزنة صراحة؛ تقدم منظور مخصص للبيانات للمستخدمين.</p>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>SAQ 2. خصائص ACID:</strong></p>
+                <ol>
+                    <li><strong>Atomicity (الذرية):</strong> تضمن أن جميع العمليات داخل معاملة إما تكتمل جميعها بنجاح أو لا شيء يكتمل (الكل أو لا شيء). إذا حدث فشل منتصف المعاملة، تُتراجع النتائج الجزئية.</li>
+                    <li><strong>Consistency (الاتساق):</strong> تضمن أن المعاملة تنقل قاعدة البيانات من حالة صالحة إلى حالة صالحة أخرى، مع الحفاظ على جميع القواعد والقيود المحددة.</li>
+                    <li><strong>Isolation (العزل):</strong> تضمن أن المعاملات المتزامنة تنفذ بشكل مستقل دون التداخل مع بعضها البعض؛ نتائج المعاملات غير الملتزم بها غير مرئية للآخرين.</li>
+                    <li><strong>Durability (الاستدامة):</strong> تضمن أنه一旦 تُلتزم المعاملة، آثارها دائمة وتنجو من الأعطال اللاحقة (أعطال النظام، انقطاع الطاقة).</li>
+                </ol>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>SAQ 3. File Processing vs. Database Approach:</strong></p>
+                <table>
+                    <tr><th>الجانب</th><th>File Processing (معالجة الملفات)</th><th>Database Approach (نهج قاعدة البيانات)</th></tr>
+                    <tr><td>تنظيم البيانات</td><td>كل تطبيق يعرّف ملفاته الخاصة</td><td>مستودع مركزي واحد</td></tr>
+                    <tr><td>التكرار</td><td>عالي (نسخ مكررة)</td><td>متحكم فيه/minimal</td></tr>
+                    <tr><td>الاتساق</td><td>ضعيف (تحديثات متعارضة)</td><td>ممتاز (مصدر واحد)</td></tr>
+                    <tr><td>اعتماد البرنامج على البيانات</td><td>عالي (تغيير ملف → تغيير برامج)</td><td>منخفض (استقلالية البيانات)</td></tr>
+                    <tr><td>المشاركة</td><td>محدودة/معزولة</td><td>دعم متعدد المستخدمين كامل</td></tr>
+                    <tr><td>التحكم</td><td>لامركزي</td><td>مركزي (DBMS يتحكم)</td></tr>
+                    <tr><td>الصيانة</td><td>جهد/تكلفة عالية</td><td>جهد مخفض</td></tr>
+                </table>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>SAQ 4. أدوار المستخدمين:</strong></p>
+                <p><strong>a) Database Administrator (DBA):</strong> يفوض الوصول إلى قاعدة البيانات، ينسق ويراقب الاستخدام، يحصل على موارد العتاد/البرمجيات، يراقب الكفاءة. يعمل كسلطة مركزية.</p>
+                <p><strong>b) Database Designer (مصمم قاعدة البيانات):</strong> يحدد البيانات المراد تخزينها، يختار هياكل مناسبة لتمثيل وتخزين هذه البيانات، يعرّف schema/القيود/المعاملات، يتواصل مع المستخدمين النهائيين.</p>
+                <p><strong>c) End-Users (المستخدمون النهائيون):</strong> الأشخاص الذين تتطلب وظائفهم الوصول إلى قاعدة البيانات:</p>
+                <ul>
+                    <li>*Casual (عرضيون):* يصدرون استعلامات معقدة عرضيًا</li>
+                    <li>*Naive/parametric (بسطاء/بارامتريون):* يستخدمون تطبيقات محددة مسبقًا</li>
+                    <li>*Sophisticated (متقدمون):* يستخدمون أدوات متقدمة (جداول إلكترونية، حزم إحصائية)</li>
+                    <li>*Standalone (مستقلون):* يحافظون على قواعد بيانات شخصية</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>SAQ 5. مزايا النموذج العلائقي:</strong></p>
+                <p><strong>لماذا حل محل الهرمي/الشبكي:</strong> الصلابة الهيكلية (التغييرات تتطلب إعادة برمجة)، تنقل المؤشرات المعقد، مرونة محدودة للاستعلامات المخصصة، تنفيذ علاقات كثير لكثير صعب.</p>
+                <p><strong>المزايا العلائقية:</strong></p>
+                <ul class="checkmark-list">
+                    <li>Simplicity (البساطة): البيانات منظمة في جداول بسيطة</li>
+                    <li>Flexibility (المرونة): يمكن الاستعلام بطرق لم تُتوقع عند التصميم</li>
+                    <li>Data Independence (استقلالية البيانات): التطبيقات معزولة عن التخزين الفيزيائي</li>
+                    <li>Ease of use (سهولة الاستخدام): SQL تصريحي وسهل التعلم</li>
+                    <li>Accuracy (الدقة): قيود السلامة تفرض الجودة</li>
+                    <li>Collaboration (التعاون): مستخدمون متعددون يشاركون بأمان</li>
+                    <li>Security (الأمان): تحكم دقيق في الوصول</li>
+                    <li>Scalability (قابلية التوسع): مثبت على نطاق واسع</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>SAQ 6. Program-Data Independence:</strong></p>
+                <p><strong>التعريف:</strong> القدرة على تغيير هيكل/تنظيم تخزين البيانات (schema فيزيائي) دون الحاجة إلى تغيير برامج التطبيق التي تصل إلى البيانات.</p>
+                <p><strong>لماذا مهم:</strong> يقلل تكاليف الصيانة، يتيح التحسين، يجعل التطبيقات مستقبلية، يزيد الإنتاجية. يتحقق عبر بنية ثلاثية الطبقات مع mapping بين المستويات.</p>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>SAQ 7. DML vs. DDL:</strong></p>
+                <p><strong>DDL (Data Definition Language - لغة تعريف البيانات):</strong> يعرّف هيكل قاعدة البيانات و schema. يُستخدم خلال التصميم/الإعداد. أوامر: CREATE TABLE, ALTER TABLE, DROP TABLE, CREATE INDEX. يغيّر كتالوج قاعدة البيانات/metadata.</p>
+                <p><strong>DML (Data Manipulation Language - لغة معالجة البيانات):</strong> يتعامل مع البيانات داخل الهياكل الموجودة. يُستخدم خلال العمليات اليومية. أوامر: SELECT, INSERT, UPDATE, DELETE. يغيّر محتوى البيانات الفعلي (ليس الهيكل).</p>
+                <p><strong>الفرق الرئيسي:</strong> DDL يغيّر *ما موجود*؛ DML يغيّر *القيم داخل ما موجود*</p>
+            </div>
+            
+            <div class="content-card">
+                <p><strong>SAQ 8. مراحل تصميم قاعدة البيانات (بالترتيب):</strong></p>
+                <ol>
+                    <li><strong>Requirements Specification & Analysis (تحديد المتطلبات والتحليل):</strong> جمع المتطلبات من أصحاب المصلحة، توثيق قواعد الأعمال، إنتاج وثيقة تحديد المتطلبات.</li>
+                    <li><strong>Conceptual Design (التصميم المفاهيمي):</strong> إنشاء تصميم عالي المستوى، مستقل عن التنفيذ. تحديد entities, attributes, relationships. رسم ER diagrams. تحديد cardinalities.</li>
+                    <li><strong>Logical Design (التصميم المنطقي):</strong> تحويل التصميم المفاهيمي إلى نموذج data (عادة علائقي). تعيين entities/relationships إلى جداول. تحديد primary/foreign keys. تطبيق normalization. إنتاج logical schema.</li>
+                    <li><strong>Physical Design (التصميم الفيزيائي):</strong> قرار هياكل التخزين، تنظيم الملفات. تعريف indexes للأداء. تعيين معاملات التخزين. تخطيط استراتيجية النسخ الاحتياطي/الاسترداد. تحسين لحمل العمل المتوقع.</li>
+                </ol>
+            </div>
+            
+            <div class="memory-aid mt-20">
+                <strong>🎉 تهانينا على إكمال أسئلة التمرين!</strong><br><br>
+                <strong>نصائح الدراسة للتحضير النهائي:</strong><br>
+                ✅ راجع الأسئلة التي أخطأت فيها<br>
+                ✅ أعد قراءة الأقسام المقابلة في هذا الدليل<br>
+                ✅ احفظ التعريفات وخصائص ACID<br>
+                ✅ افهم (لا تحفظ فقط) المزايا والخصائص<br>
+                ✅ تدرب على شرح المفاهيم بكلماتك الخاصة<br>
+                ✅ احصل على ق كافٍ من النوم قبل الامتحان! 🌙<br><br>
+                <strong>أنت تستطيع! حظ موفق! 🍀📚</strong>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <p><strong>🗄️ دليل الدراسة الشامل لأنظمة قواعد البيانات الأساسية</strong></p>
+    <p>الدورة: Database Systems I (DB1) | المدرس: د. أميرة محيي الدين</p>
+    <p>كلية الحاسبات وتكنولوجيا المعلومات</p>
+    <p style="margin-top: 15px; font-size: 0.9em;">© omar Abdelsalam</p>
+</footer>
+
+</body>
+</html>
